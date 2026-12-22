@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>シティリーグ環境分析</title>
+<meta name="description" content="ポケカ シティリーグの入賞デッキを集計・分析">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="title">
+    <h1>シティリーグ環境分析</h1>
+    <p class="sub" id="updated">読み込み中…</p>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="meta" aria-selected="true">環境</button>
+    <button role="tab" data-tab="deck">デッキ</button>
+    <button role="tab" data-tab="region">地域</button>
+    <button role="tab" data-tab="demand">カード需要</button>
+    <button role="tab" data-tab="events">大会</button>
+    <button role="tab" data-tab="review">分類</button>
+  </nav>
+</header>
+
+<section class="filters" id="filters">
+  <label>期間
+    <select id="f-period">
+      <option value="7">直近7日</option>
+      <option value="14" selected>直近14日</option>
+      <option value="30">直近30日</option>
+      <option value="0">全期間</option>
+    </select>
+  </label>
+  <label>地域
+    <select id="f-region"><option value="">全国</option></select>
+  </label>
+  <label>順位
+    <select id="f-rank">
+      <option value="16">TOP16以内</option>
+      <option value="8">TOP8以内</option>
+      <option value="4">TOP4以内</option>
+      <option value="1">優勝のみ</option>
+    </select>
+  </label>
+</section>
+
+<main>
+  <!-- 環境 -->
+  <section class="panel" id="tab-meta">
+    <div class="kpis" id="kpis"></div>
+    <div class="card">
+      <h2>デッキタイプ別シェア</h2>
+      <p class="note">選んだ順位以内に入ったデッキのうち、そのタイプが占める割合</p>
+      <div class="chart-box tall"><canvas id="c-share"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>シェアの推移</h2>
+      <p class="note">日ごとの値を直近7日分でならした割合（上位8タイプ）</p>
+      <div class="chart-box"><canvas id="c-trend"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>デッキタイプ一覧</h2>
+      <p class="note">優勝率＝TOP16入りしたうち優勝した割合。前期間比は同じ長さの直前期間とのシェア差。</p>
+      <div class="table-wrap"><table id="t-meta"></table></div>
+    </div>
+  </section>
+
+  <!-- デッキ -->
+  <section class="panel" id="tab-deck" hidden>
+    <div class="card">
+      <label class="wide">デッキタイプ <select id="f-arch"></select></label>
+      <div class="kpis" id="deck-kpis"></div>
+    </div>
+    <div class="card">
+      <h2>採用カード</h2>
+      <p class="note">採用率＝そのタイプの入賞デッキのうち1枚以上入れている割合（全期間・全国）。直近は最新日から14日。</p>
+      <div class="seg" id="deck-cat"></div>
+      <div class="table-wrap"><table id="t-cards"></table></div>
+    </div>
+    <div class="card">
+      <h2>入賞デッキ</h2>
+      <p class="note">上の期間・地域・順位の絞り込みが反映されます。デッキ名から公式のデッキページへ。</p>
+      <div class="table-wrap"><table id="t-decklist"></table></div>
+    </div>
+  </section>
+
+  <!-- 地域 -->
+  <section class="panel" id="tab-region" hidden>
+    <div class="card">
+      <h2>地域ごとのシェア</h2>
+      <p class="note">期間・順位の絞り込みを反映（地域の絞り込みは無視）。色が濃いほどシェアが高い。</p>
+      <div class="table-wrap"><table id="t-region" class="heat"></table></div>
+    </div>
+    <div class="card">
+      <h2>都道府県別の大会数</h2>
+      <div class="table-wrap"><table id="t-pref"></table></div>
+    </div>
+  </section>
+
+  <!-- カード需要 -->
+  <section class="panel" id="tab-demand" hidden>
+    <div class="card">
+      <h2>入賞デッキでの採用枚数（週ごと）</h2>
+      <p class="note">1デッキあたりの平均採用枚数。前週比が大きいカードは需要が伸びている可能性があります（全国・TOP16、地域や順位の絞り込みは反映されません）。</p>
+      <div class="row">
+        <div class="seg" id="demand-cat"></div>
+        <label class="check"><input type="checkbox" id="demand-energy"> 基本エネルギーも表示</label>
+      </div>
+      <div class="seg" id="demand-sort">
+        <button data-v="rise" aria-pressed="true">伸び順</button>
+        <button data-v="now">採用枚数順</button>
+      </div>
+      <div class="table-wrap"><table id="t-demand"></table></div>
+    </div>
+  </section>
+
+  <!-- 大会 -->
+  <section class="panel" id="tab-events" hidden>
+    <div class="card">
+      <h2>大会一覧</h2>
+      <p class="note">期間・地域の絞り込みを反映。優勝デッキと出典へのリンク付き。</p>
+      <div class="table-wrap"><table id="t-events"></table></div>
+    </div>
+  </section>
+
+  <!-- 分類 -->
+  <section class="panel" id="tab-review" hidden>
+    <div class="card">
+      <h2>自動で名前が付いたデッキタイプ</h2>
+      <p class="note">分類ルールに当てはまらなかったデッキは、主役らしいポケモンの名前で自動分類されています。下の「ルール案」を <code>scraper/archetypes.yml</code> に貼って名前を直すと、次回の更新から反映されます。</p>
+      <div id="review"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>データ出典：<a href="https://pokecabook.com/archives/category/tournament/city-league" target="_blank" rel="noopener">ポケカブック シティリーグまとめ</a>、デッキ内容は<a href="https://www.pokemon-card.com/" target="_blank" rel="noopener">ポケモンカードゲーム公式</a>のデッキページ。集計は入賞（TOP16）デッキのみで、参加者全体の使用率ではありません。非公式・個人の集計です。</p>
+</footer>
+<div class="tip" id="tip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
