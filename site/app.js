@@ -32,6 +32,7 @@ async function load() {
   const order = Object.keys(total).map(Number).filter((a) => R.archetypes[a] !== "未取得").sort((a, b) => total[b] - total[a]);
   order.forEach((a, i) => (colorOf[a] = i < 8 ? `--s${i + 1}` : "--other"));
   R.order = order;
+  R.missing = R.archetypes.indexOf("未取得");
   R.regions.forEach((g) => $("#f-region").insertAdjacentHTML("beforeend", `<option>${esc(g)}</option>`));
   order.forEach((a) => $("#f-arch").insertAdjacentHTML("beforeend", `<option value="${a}">${esc(R.archetypes[a])}</option>`));
   state.arch = order[0];
@@ -80,7 +81,7 @@ function filt({ useRegion = true, useRank = true, shift = 0 } = {}) {
   }
   return R.rows.filter((r) => {
     const e = R.events[r[0]];
-    return e[0] >= from && e[0] <= to && (!region || e[2] === region) && r[1] <= rank;
+    return e[0] >= from && e[0] <= to && (!region || e[2] === region) && r[1] <= rank && r[2] !== R.missing;
   });
 }
 function countBy(rows) {
