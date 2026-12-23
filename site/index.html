@@ -6,7 +6,7 @@
 <title>シティリーグ環境分析</title>
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="ポケカ シティリーグの入賞デッキを集計・分析">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 </head>
 <body>
@@ -75,6 +75,21 @@
       <div class="kpis" id="deck-kpis"></div>
     </div>
     <div class="card">
+      <h2>標準レシピ</h2>
+      <p class="note">入賞デッキで「その枚数まで入れている割合」が高い順に60枚を選んだもの（全期間・全国）。％は「その枚数以上入れているデッキ」の割合。</p>
+      <div id="recipe"></div>
+    </div>
+    <div class="card">
+      <h2>型の違い</h2>
+      <p class="note">採用が割れているカードごとに、入れている型と入れていない型の比率と、TOP4以上に残った割合を比べます。</p>
+      <div class="table-wrap"><table id="t-variants"></table></div>
+    </div>
+    <div class="card">
+      <h2>勝ちにつながる採用カード</h2>
+      <p class="note">TOP4以上のデッキと、TOP8〜16のデッキでの採用率の差。<span class="sig">★</span>は偶然とは言いにくい差（目安）。件数が少ないうちは参考程度に。</p>
+      <div class="table-wrap"><table id="t-winners"></table></div>
+    </div>
+    <div class="card">
       <h2>採用カード</h2>
       <p class="note">採用率＝そのタイプの入賞デッキのうち1枚以上入れている割合（全期間・全国）。直近は最新日から14日。</p>
       <div class="seg" id="deck-cat"></div>
@@ -140,6 +155,6 @@
   <p>データ出典：<a href="https://pokecabook.com/archives/category/tournament/city-league" target="_blank" rel="noopener">ポケカブック シティリーグまとめ</a>、デッキ内容は<a href="https://www.pokemon-card.com/" target="_blank" rel="noopener">ポケモンカードゲーム公式</a>のデッキページ。集計は入賞（TOP16）デッキのみで、参加者全体の使用率ではありません。非公式・個人の集計です。</p>
 </footer>
 <div class="tip" id="tip" hidden></div>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

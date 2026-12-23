@@ -6,7 +6,7 @@ const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v
 const DECK_URL = "https://www.pokemon-card.com/deck/confirm.html/deckID/";
 const CATS = ["ポケモン", "グッズ", "ポケモンのどうぐ", "サポート", "スタジアム", "エネルギー"];
 
-let R, CARDS, DEMAND, REVIEW;
+let R, CARDS, DEMAND, REVIEW, INS;
 let colorOf = {};
 let charts = {};
 const state = { tab: "meta", deckCat: "", demandCat: "", demandSort: "rise", arch: null };
@@ -20,7 +20,7 @@ const md = (iso) => `${+iso.slice(5, 7)}/${+iso.slice(8, 10)}`;
 
 async function load() {
   const get = (f) => fetch(`data/${f}?v=${Date.now()}`).then((r) => (r.ok ? r.json() : null));
-  [R, CARDS, DEMAND, REVIEW] = await Promise.all(["results.json", "cards.json", "demand.json", "review.json"].map(get));
+  [R, CARDS, DEMAND, REVIEW, INS] = await Promise.all(["results.json", "cards.json", "demand.json", "review.json", "insights.json"].map(get));
   if (!R || !R.rows.length) {
     $("#updated").textContent = "まだデータがありません（初回の自動更新をお待ちください）";
     return;
@@ -201,6 +201,7 @@ function renderDeck() {
   $("#deck-kpis").innerHTML = kpi("入賞数", mine.length) + kpi("シェア", rows.length ? pct(mine.length / rows.length) : "-") +
     kpi("優勝", all16.filter((r) => r[1] === 1).length) + kpi("TOP4以上", all16.filter((r) => r[1] <= 4).length);
 
+  renderInsights(R.archetypes[a]);
   const info = CARDS?.[R.archetypes[a]];
   if (!info) {
     $("#t-cards").innerHTML = `<tr><td class="empty">カード情報がありません</td></tr>`;
@@ -225,6 +226,60 @@ function renderDeck() {
       `<td class="l">${r[3] ? `<a href="${DECK_URL}${esc(r[3])}" target="_blank" rel="noopener">${esc(r[3])}</a>` : "-"}</td></tr>`;
   });
   $("#t-decklist").innerHTML = sorted.length ? h : `<tr><td class="empty">該当なし</td></tr>`;
+}
+
+function renderInsights(name) {
+  const x = INS?.[name];
+  const none = (msg) => `<p class="empty">${msg}</p>`;
+  if (!x) {
+    const msg = "入賞デッキが20件未満のため、分析はまだありません";
+    $("#recipe").innerHTML = none(msg);
+    $("#t-variants").innerHTML = `<tr><td class="empty">${msg}</td></tr>`;
+    $("#t-winners").innerHTML = `<tr><td class="empty">${msg}</td></tr>`;
+    return;
+  }
+  // 標準レシピ
+  let h = '<div class="recipe">';
+  let cur;
+  x.recipe.cards.forEach(([nm, c, cat, p]) => {
+    if (cat !== cur) {
+      cur = cat;
+      const sum = x.recipe.cards.filter((r) => r[2] === cat).reduce((s, r) => s + r[1], 0);
+      h += `<h3>${esc(cat || "その他")}（${sum}枚）</h3>`;
+    }
+    h += `<div class="rc"><span><b>${c}</b> ${esc(nm)}</span><span class="p">${pct(p, 0)}</span></div>`;
+  });
+  const cl = x.recipe.closest;
+  const rk = (r) => (r === 1 ? "優勝" : r === 2 ? "準優勝" : `TOP${r}`);
+  h += `</div><p class="closest">いちばん近い実在デッキ：<a href="${DECK_URL}${esc(cl.deck)}" target="_blank" rel="noopener">${esc(cl.deck)}</a>
+    （${md(cl.date)} ${esc(cl.store)} ${rk(cl.rank)}・標準レシピとの違い ${cl.diff}枚）</p>`;
+  $("#recipe").innerHTML = h;
+
+  // 型の違い
+  const mark = (z) => (z >= 1.96 ? ' <span class="sig">★</span>' : z <= -1.96 ? ' <span class="sig neg">★</span>' : "");
+  let v = `<tr><th class="l">カード</th><th>入り</th><th>TOP4率<br>入り型</th><th>TOP4率<br>なし型</th></tr>`;
+  x.variants.forEach((r) => {
+    const d = r.top4_with - r.top4_without;
+    v += `<tr><td class="l wrap">${esc(r.card)}<div class="note">平均${r.avg.toFixed(1)}枚</div></td><td>${pct(r.share, 0)}</td>` +
+      `<td class="${d > 0.03 ? "up" : ""}">${pct(r.top4_with, 0)}${mark(r.z)}</td>` +
+      `<td class="${d < -0.03 ? "up" : ""}">${pct(r.top4_without, 0)}${mark(-r.z)}</td></tr>`;
+  });
+  $("#t-variants").innerHTML = x.variants.length ? v + `<tr><td colspan="4" class="l note">TOP4率＝その型でTOP16に入ったうちTOP4以上に残った割合。対象 ${x.n}デッキ。</td></tr>`
+    : `<tr><td class="empty">採用が大きく割れているカードはありません</td></tr>`;
+
+  // 勝ちにつながる採用カード
+  const W = x.winners;
+  if (!W.cards.length) {
+    $("#t-winners").innerHTML = `<tr><td class="empty">比べるには上位・下位それぞれ8デッキ以上が必要です</td></tr>`;
+    return;
+  }
+  const row = (r) => `<tr><td class="l wrap">${esc(r.card)}</td><td>${pct(r.top, 0)}</td><td>${pct(r.low, 0)}</td>` +
+    `<td class="${r.diff > 0 ? "up" : "down"}">${r.diff > 0 ? "+" : ""}${(r.diff * 100).toFixed(0)}pt${mark(r.z)}</td></tr>`;
+  let w = `<tr><th class="l">カード</th><th>TOP4以上</th><th>TOP8〜16</th><th>差</th></tr>`;
+  w += `<tr><td colspan="4" class="l note">上位で多く採用</td></tr>` + W.cards.filter((r) => r.diff > 0).map(row).join("");
+  if (W.neg?.length) w += `<tr><td colspan="4" class="l note">上位で少ない</td></tr>` + W.neg.map(row).join("");
+  w += `<tr><td colspan="4" class="l note">対象 TOP4以上 ${W.n_top}デッキ / TOP8〜16 ${W.n_low}デッキ（全期間・全国）</td></tr>`;
+  $("#t-winners").innerHTML = w;
 }
 
 /* ---------- 地域 ---------- */

@@ -114,3 +114,13 @@ footer { max-width: 1100px; margin: 0 auto; padding: 0 16px 32px; color: var(--t
 .empty { color: var(--text-2); padding: 24px 0; text-align: center; }
 td.note { white-space: normal; }
 .filters[hidden] + main { padding-top: 12px; }
+
+.recipe { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 4px 20px; }
+.recipe h3 { font-size: 13px; color: var(--text-2); margin: 8px 0 2px; font-weight: 600; grid-column: 1 / -1; }
+.recipe .rc { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.recipe .rc b { font-variant-numeric: tabular-nums; min-width: 2ch; display: inline-block; }
+.recipe .rc span.p { color: var(--text-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.closest { margin-top: 10px; font-size: 13px; }
+.sig { color: var(--up); font-weight: 700; }
+.sig.neg { color: var(--down); }
+td.wrap { white-space: normal; min-width: 9em; }

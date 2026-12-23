@@ -8,6 +8,7 @@ from pathlib import Path
 
 import yaml
 
+from insights import build_insights
 from common import DECKS_FILE, EVENTS_FILE, SITE_DATA, load_json, save_json
 
 RULES_FILE = Path(__file__).with_name("archetypes.yml")
@@ -220,6 +221,20 @@ def main() -> None:
     save_json(SITE_DATA / "demand.json", {"weeks": weeks, "decks": decks_per_week, "cards": demand},
               compact=True)
     save_json(SITE_DATA / "review.json", review)
+    # --- 深掘り分析（標準レシピ・型の違い・勝ちにつながるカード） ---
+    arch_entries: dict[str, list] = defaultdict(list)
+    for ei, rank, a, d in rows:
+        cards = decks.get(d) if d else None
+        if not cards or arch_names[a] == "未取得":
+            continue
+        merged = Counter()
+        for name, c, *rest in cards:
+            merged[clf.alias(name)] += c
+        e = ev_rows[ei]
+        arch_entries[arch_names[a]].append({"rank": rank, "deck": d, "date": e[0],
+                                            "store": f"{e[3]}（{e[1]}）", "cards": dict(merged)})
+    save_json(SITE_DATA / "insights.json",
+              build_insights(arch_entries, cat_of, lambda nm: bool(BASIC_ENERGY.match(nm))), compact=True)
     print(f"events={len(ev_rows)} placements={len(rows)} archetypes={len(arch_names)} weeks={len(weeks)}")
 
 
