@@ -1,0 +1,38 @@
+name: weekly-post
+
+on:
+  schedule:
+    - cron: "7 3 * * 2"   # 毎週火曜 12:07（日本時間）。月曜 23:17 のデータ更新のあと
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "文面の確認だけ（Discordに投稿しない）"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 週報を確認
+        if: inputs.dry_run
+        run: python scraper/post_weekly.py --dry-run
+      - name: 週報を投稿
+        if: ${{ !inputs.dry_run }}
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python scraper/post_weekly.py
