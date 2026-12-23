@@ -31,3 +31,9 @@ def test_deck_hidden():
 def test_deck_rendered():
     html = '<table><tr><td><img alt="サルノリ"></td></tr><tr><td>4枚</td></tr></table>'
     assert parse_rendered(html) == [["サルノリ", 4, None]]
+
+def test_article_weekday():
+    evs = parse_article((F / "article_weekday.html").read_text(), "u",
+                        "シティリーグ12/14【月】～12/18【金】ベスト16デッキまとめ", "2026-12-14")
+    assert [(e["store"], e["date"], len(e["placements"])) for e in evs] == [
+        ("秋葉原チェルモ", "2026-12-14", 1), ("青馬堂矢向店", "2026-12-15", 2)]

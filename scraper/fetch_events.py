@@ -69,15 +69,23 @@ def parse_article(html: str, url: str, title: str, post_date: str | None) -> lis
     body = soup.select_one(".entry-content, .post_content, article") or soup
     start, end = title_dates(title, post_date)
     events = []
-    for h2 in body.find_all("h2"):
-        name = h2.get_text(strip=True)
+    heads = body.find_all(["h2", "h3", "h4"])
+    cur_date = start
+    for h in heads:
+        name = h.get_text(strip=True)
+        # 平日まとめ記事: 「シティリーグ12/14【月】」の見出しの下に店舗が並ぶ
+        dm = TITLE_DATE_RE.search(name)
+        if "シティリーグ" in name and dm:
+            d0, _ = title_dates(name, start)
+            cur_date = d0
+            continue
         m = STORE_RE.match(name)
         if not m:
             continue
         store, pref, part = m.group(1).strip(), m.group(2).strip(), m.group(3)
         event_id, placements = None, []
-        for sib in h2.find_all_next():
-            if sib.name == "h2":
+        for sib in h.find_all_next():
+            if sib.name in ("h2", "h3", "h4"):
                 break
             if sib.name == "a" and event_id is None:
                 em = EVENT_RE.search(sib.get("href", ""))
@@ -93,15 +101,15 @@ def parse_article(html: str, url: str, title: str, post_date: str | None) -> lis
                 placements.append({"rank": rank, "deck": deck_id})
         if not placements:
             continue
-        key = f"{event_id or url}#{part or ''}" if event_id else f"{url}#{name}"
+        key = f"{event_id}#{part or ''}" if event_id else f"{url}#{name}"
         events.append({
             "key": key,
             "event_id": event_id,
             "store": store,
             "pref": pref,
             "part": int(part) if part else None,
-            "date": start,
-            "date_end": end,
+            "date": cur_date,
+            "date_end": cur_date if cur_date != start else end,
             "source": url,
             "placements": placements,
         })
@@ -129,7 +137,7 @@ def main() -> None:
                 continue
             # 直近3日の記事は追記される可能性があるので取り直す
             recent = it["date"] and (date.today() - date.fromisoformat(it["date"])).days <= 3
-            if it["url"] not in articles or recent:
+            if it["url"] not in articles or recent or articles[it["url"]].get("events") == 0:
                 new_articles.append(it)
         if stop:
             break
