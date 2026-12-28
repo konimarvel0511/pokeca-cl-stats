@@ -22430,5 +22430,157 @@
     "deck": "MXyURp-AMxIoX-RMyypy"
    }
   ]
+ },
+ {
+  "key": "1170516#",
+  "event_id": "1170516",
+  "store": "青馬堂本店",
+  "pref": "神奈川",
+  "part": null,
+  "date": "2026-12-28",
+  "date_end": "2026-12-30",
+  "source": "https://pokecabook.com/archives/364362",
+  "placements": [
+   {
+    "rank": 1,
+    "deck": "pyMSpy-ju1gBC-UyMyER"
+   },
+   {
+    "rank": 2,
+    "deck": "kVVkkb-C1IZrg-wd5kkV"
+   },
+   {
+    "rank": 4,
+    "deck": "9nPnPn-BDGiZB-HgLnLN"
+   },
+   {
+    "rank": 4,
+    "deck": "n9gLnP-iRTNho-HiPnQn"
+   },
+   {
+    "rank": 8,
+    "deck": "kV5ffk-tT0mGD-bVkkfd"
+   },
+   {
+    "rank": 8,
+    "deck": "8x8Y8Y-HWgY3k-Jx8GG8"
+   },
+   {
+    "rank": 8,
+    "deck": "9QHg9g-FwCpb3-9nPNQg"
+   },
+   {
+    "rank": 8,
+    "deck": "XyyMRE-Q6wHLf-pyMyyX"
+   },
+   {
+    "rank": 16,
+    "deck": "yERpy2-pM9txj-pEEy3M"
+   },
+   {
+    "rank": 16,
+    "deck": "x88JD8-d348LW-88cGKx"
+   },
+   {
+    "rank": 16,
+    "deck": "w1kF5w-encDdt-VkVkbF"
+   },
+   {
+    "rank": 16,
+    "deck": "RMMSpM-j6zzMj-pyyUyE"
+   },
+   {
+    "rank": 16,
+    "deck": "15Vbk1-lUMIap-kbdVkF"
+   },
+   {
+    "rank": 16,
+    "deck": "VkkVVb-EhlZkL-kbkFbk"
+   },
+   {
+    "rank": 16,
+    "deck": "kk5kVV-K92Wtm-bbvfkF"
+   },
+   {
+    "rank": 16,
+    "deck": "innLNi-OGi35X-n9nnPn"
+   }
+  ]
+ },
+ {
+  "key": "https://pokecabook.com/archives/364362#秋葉原チェルモ（東京）",
+  "event_id": null,
+  "store": "秋葉原チェルモ",
+  "pref": "東京",
+  "part": null,
+  "date": "2026-12-28",
+  "date_end": "2026-12-30",
+  "source": "https://pokecabook.com/archives/364362",
+  "placements": [
+   {
+    "rank": 1,
+    "deck": "V5k5Vb-B1l8jH-fkkFkk"
+   },
+   {
+    "rank": 2,
+    "deck": "yMyyEX-jLIz0I-UyyRSy"
+   },
+   {
+    "rank": 4,
+    "deck": "cD8xY8-giaMFL-c8a4GG"
+   },
+   {
+    "rank": 4,
+    "deck": "9LPnnN-FeVgVD-Lgn6nQ"
+   },
+   {
+    "rank": 8,
+    "deck": "9n96Q9-8glDNM-nnLnLn"
+   },
+   {
+    "rank": 8,
+    "deck": "x8cGJD-NlyO3y-x4K488"
+   },
+   {
+    "rank": 8,
+    "deck": "n9nnPL-ymJKyN-9gLLiL"
+   },
+   {
+    "rank": 8,
+    "deck": "8Kxa88-n5vN12-484JG8"
+   },
+   {
+    "rank": 16,
+    "deck": "nLnnQN-X3CyYm-nLnnL9"
+   },
+   {
+    "rank": 16,
+    "deck": "FV5bkk-3AuJwR-F1kVkf"
+   },
+   {
+    "rank": 16,
+    "deck": "YDDGc8-OPlVkm-8cca8x"
+   },
+   {
+    "rank": 16,
+    "deck": "kkkkV1-EQf2ZS-fbfvdV"
+   },
+   {
+    "rank": 16,
+    "deck": "cxc8D8-TKEhdv-Gax8x8"
+   },
+   {
+    "rank": 16,
+    "deck": "kvkVkb-c3ObL7-Vkvd51"
+   },
+   {
+    "rank": 16,
+    "deck": "bdkkbV-1UjPf1-vVfdkk"
+   },
+   {
+    "rank": 16,
+    "deck": "bv5kVv-GqByQi-FFd1kk"
+   }
+  ]
  }
 ]
