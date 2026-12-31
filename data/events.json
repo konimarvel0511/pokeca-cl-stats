@@ -22964,6 +22964,158 @@
   ]
  },
  {
+  "key": "1170521#2",
+  "event_id": "1170521",
+  "store": "宝島　高蔵寺店",
+  "pref": "愛知",
+  "part": 2,
+  "date": "2026-12-30",
+  "date_end": "2026-12-30",
+  "source": "https://pokecabook.com/archives/364362",
+  "placements": [
+   {
+    "rank": 1,
+    "deck": "4GcD8x-VDJUSo-x88cGD"
+   },
+   {
+    "rank": 2,
+    "deck": "vkw5Vk-CE5qvv-kvwbkV"
+   },
+   {
+    "rank": 4,
+    "deck": "vwVbkk-x6B14M-kkkVkk"
+   },
+   {
+    "rank": 4,
+    "deck": "bfkFFF-Mi50if-bkFfvV"
+   },
+   {
+    "rank": 8,
+    "deck": "FFVvkb-FhoMhz-fFVkFw"
+   },
+   {
+    "rank": 8,
+    "deck": "ngn9H6-zqXgJ6-NnLnL6"
+   },
+   {
+    "rank": 8,
+    "deck": "MpyyM3-otM4Gr-yRpUSy"
+   },
+   {
+    "rank": 8,
+    "deck": "kkkbkw-qi3u5J-kvVvkk"
+   },
+   {
+    "rank": 16,
+    "deck": "Hnn6n9-Jiiw4v-nnnLnL"
+   },
+   {
+    "rank": 16,
+    "deck": "kwVVVk-EPqEPS-5bk1bk"
+   },
+   {
+    "rank": 16,
+    "deck": "M2MyMp-yRR4FF-Xp3pMR"
+   },
+   {
+    "rank": 16,
+    "deck": "VV5k5v-bQKbI1-kkbkvk"
+   },
+   {
+    "rank": 16,
+    "deck": "g9n6ig-6yGmID-NLgLPn"
+   },
+   {
+    "rank": 16,
+    "deck": "kFVfwV-kWcbY1-kkkbkk"
+   },
+   {
+    "rank": 16,
+    "deck": "GDJ8xY-V46PzV-cc8Dc8"
+   },
+   {
+    "rank": 16,
+    "deck": "yyMyyX-AXylxk-pR3SSX"
+   }
+  ]
+ },
+ {
+  "key": "1170522#1",
+  "event_id": "1170522",
+  "store": "宝島　高蔵寺店",
+  "pref": "愛知",
+  "part": 1,
+  "date": "2026-12-30",
+  "date_end": "2026-12-30",
+  "source": "https://pokecabook.com/archives/364362",
+  "placements": [
+   {
+    "rank": 1,
+    "deck": "FVFvkF-bQH5U3-5Vkbfk"
+   },
+   {
+    "rank": 2,
+    "deck": "2USEXp-cV0025-XypRyM"
+   },
+   {
+    "rank": 4,
+    "deck": "LngnnN-VF7mE6-9nL6Qn"
+   },
+   {
+    "rank": 4,
+    "deck": "bVFF5k-yvdhbA-1kVkdw"
+   },
+   {
+    "rank": 8,
+    "deck": "VbVVFd-y2AwCb-vkwkk5"
+   },
+   {
+    "rank": 8,
+    "deck": "Gxx8xJ-7OGK0x-c88cDK"
+   },
+   {
+    "rank": 8,
+    "deck": "G4x4Dx-VF3xD7-8c4JGx"
+   },
+   {
+    "rank": 8,
+    "deck": "gggnLn-hCdtKP-Li9gLN"
+   },
+   {
+    "rank": 16,
+    "deck": "VV5k5v-bQKbI1-kkbkvk"
+   },
+   {
+    "rank": 16,
+    "deck": "ySSppR-gUKcYd-RXMypy"
+   },
+   {
+    "rank": 16,
+    "deck": "g9ngiQ-jeFftP-LgggnN"
+   },
+   {
+    "rank": 16,
+    "deck": "nnLnLL-f3zZAE-igni9Q"
+   },
+   {
+    "rank": 16,
+    "deck": "5dvbVF-U9BqiA-FVkwkk"
+   },
+   {
+    "rank": 16,
+    "deck": "XRppyM-zBKKQb-p2pXEy"
+   },
+   {
+    "rank": 16,
+    "deck": "yRRyXM-gxfec0-MySEyM"
+   },
+   {
+    "rank": 16,
+    "deck": "n9nNLg-7didnH-ggg9LL"
+   }
+  ]
+ },
+ {
   "key": "1170523#",
   "event_id": "1170523",
   "store": "ブックオフ武蔵小金井",
